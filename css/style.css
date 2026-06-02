@@ -1,0 +1,597 @@
+@charset "UTF-8";
+/* Body */
+/* 全体リセット */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+}
+
+/* メインビジュアル */
+.hero {
+  position: relative;
+  height: 70vh;
+  overflow: hidden;
+  background: #E3E2EF; /* 紫色の背景（画像がない時用） */
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.slider img:nth-of-type(2) {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.slider img.active {
+  opacity: 1;
+}
+
+/* ハンバーガー */
+.hamburger {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 35px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.hamburger span {
+  display: block;
+  height: 3px;
+  background: #000000;
+  margin: 7px 0;
+  transition: 0.3s;
+}
+
+/* メニュー */
+.menu {
+  position: fixed;
+  top: 0;
+  right: -250px;
+  width: 250px;
+  height: 100%;
+  background: #fff;
+  padding-top: 80px;
+  transition: 0.4s;
+  z-index: 1002;
+}
+
+.menu.active {
+  right: 0;
+}
+
+.menu ul {
+  list-style: none;
+  padding: 0 20px;
+}
+
+.menu li {
+  margin: 20px 0;
+}
+
+.menu a {
+  text-decoration: none;
+  color: #333;
+  font-size: 18px;
+}
+
+/* オーバーレイ */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s;
+  z-index: 1000;
+}
+
+.overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* セクション */
+.concept {
+  display: flex;
+  padding: 80px 0px;
+  width:100%;
+  height: auto;
+  position: relative;
+}
+.concept-img {
+	position: relative;
+	aspect-ratio: 850 / 784;
+	width: 65%;
+	height: auto;
+	max-height: 900px;
+	margin-right: 0;
+	margin-left: auto;
+	overflow: hidden;
+}
+.concept-img1 {
+	position: absolute;
+	width: 90%;
+	transform: translate(20%, -25%)
+}
+
+.concept-text {
+	position: absolute;
+	flex-direction: column;
+	width: 50%;
+	left: 3%;
+	z-index: 10;
+}
+.concept-text h2 {
+	font-size: clamp(14px, 5vw, 30px);
+	font-weight: normal;
+	 font-family:
+    "Yu Gothic", "游ゴシック",
+    sans-serif;
+}
+.concept-text p {
+	font-size: clamp(10px, 1.4vw, 20px);
+	font-family:
+    "Yu Mincho", "游明朝",sans-serif;
+	margin-top: 10%;
+}
+
+.view-btn {
+  font-size: clamp(10px, 1.4vw, 20px);
+  width: 25%;
+  height: 50px;
+  margin-top: 50%;
+  padding: 10px 20px;
+  border: 1px solid #333;
+  background: none;
+  font-family:"Yu Gothic", "游ゴシック",
+  sans-serif;
+  cursor: pointer;
+}
+.view-btn:hover {
+  color: #737373;
+	border: 1px solid #737373;
+}
+.product {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	padding-top: 100px;
+	padding-bottom: 50px;
+	height: auto;
+}
+.product-cardgroup {
+	width: 100%;
+	margin-top: 5%;
+    display: flex;
+	justify-content: center;
+	gap: 0px;
+}
+.product-infocard {
+	width: 350px;
+	height: 450px;
+}
+.product-card {
+	position: relative;
+	display: flex;
+    flex-direction: column;
+	width: 350px;
+	height: 450px;
+	gap: 0px;
+    flex-shrink: 0;
+	overflow: hidden
+}
+.product-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.2); /* 薄い線 */
+  transition: background 0.35s ease, transform 0.35s ease;
+  transform: scaleX(0.9); /* 少し短くしておくと上品 */
+  transform-origin: left;
+}
+
+/* ホバー時：濃くなる＋スッと伸びる */
+.product-card:hover::after {
+  height: 1.3px;
+  background: rgba(0, 0, 0, 0.6); /* 濃い線 */
+  transform: scaleX(1); /* 横にスッと伸びる */
+}
+.product-title,
+.product-description {
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+.product-title {
+	font-family:"Yu Gothic", "游ゴシック",
+  sans-serif;
+	font-weight: normal;
+}
+.product-description {
+	margin-top: 30px;
+	font-family:"Yu Mincho", "游明朝",sans-serif;
+}
+.fade-out {
+  opacity: 0;
+}
+.product-parts1 {
+	position: absolute;
+	aspect-ratio: 6000 / 4000;
+	width: 800px;
+	height: auto;
+	transform: translate(-30%, -8%);
+	z-index: -10;
+}
+.product-parts2 {
+	position: absolute;
+	aspect-ratio: 6000 / 4000;
+	width: 800px;
+	height: auto;
+	transform: translate(-28%, -6%)
+}
+.product-parts3 {
+	position: absolute;
+	aspect-ratio: 6000 / 4000;
+	width: 900px;
+	height: auto;
+	transform: translate(-30%, -2%)
+}
+.product-parts4 {
+	position: absolute;
+	aspect-ratio: 6000 / 4000;
+	width: 900px;
+	height: auto;
+	transform: translate(-32%, -10%)
+}
+.product-card-title {
+	position: absolute;
+	transform: translate(0%, 1780%);
+	font-family:
+    "Yu Gothic", "游ゴシック",
+    sans-serif;
+}
+
+.contact {
+  width: 100%;
+  height: 250px;
+  display: flex;
+  justify-content: center;
+  margin-top: 10%;
+  border-top: 1px solid #6A6A6A;
+  background: white;
+  color: #000000;
+  gap: 3%;
+  padding: 20px 0px;
+}
+.contact-1 {
+	margin-top: 2%;
+	margin-right: 9%;
+}
+.contact-1 p {
+	font-size: clamp(10px, 2vw, 20px);
+	font-weight: normal;
+	margin-bottom: 10%;
+	color: #7C7C7C;
+}
+.contact-2 p:hover {
+  color: #9E9E9E;
+}
+.contact-2 {
+	display: flex;
+	flex-direction: column;
+	font-family:
+    "Yu Gothic", "游ゴシック",
+    sans-serif;
+	gap: 3%;
+	margin-right: 2%;
+}
+.contact-2 h2{
+	font-size: clamp(10px, 2vw, 20px);
+	font-weight: normal;
+	margin-bottom: 10%;
+	color: #7C7C7C;
+}
+.contact-2 p{
+	font-weight: 600;
+	color: #606060;
+	font-size: clamp(10px, 1.2vw, 15px);
+}
+.contact-3 {
+	display: flex;
+	flex-direction: column;
+	font-family:
+    "Yu Gothic", "游ゴシック",
+    sans-serif;
+	gap: 3%;
+	margin-right: 2%;
+}
+.contact-3 p:hover {
+  color: #9E9E9E;
+}
+.contact-3 h2{
+	font-size: clamp(10px, 2vw, 20px);
+	font-weight: normal;
+	margin-bottom: 10%;
+	color: #7C7C7C;
+}
+.contact-3 p{
+	font-weight: 600;
+	color: #606060;
+	font-size: clamp(10px, 1.2vw, 15px);
+}
+.contact-4 {
+	display: flex;
+	flex-direction: column;
+	font-family:
+    "Yu Gothic", "游ゴシック",
+    sans-serif;
+	gap: 1%;
+}
+.contact-4 h2{
+	font-size: clamp(10px, 2vw, 20px);
+	font-weight: normal;
+	margin-bottom: 10%;
+	color: #7C7C7C;
+}
+.contact-4 p{
+	font-weight: 600;
+	color: #606060;
+	font-size: clamp(10px, 1.2vw, 15px);
+}
+.contact-4 p:hover {
+  color: #9E9E9E;
+}
+@media (max-width: 1700px) {
+
+.product-infocard {
+	width: 250px;
+	height: 350px;
+}
+.product-card {
+	position: relative;
+	display: flex;
+    flex-direction: column;
+	width: 250px;
+	height: 350px;
+}
+
+.product-parts1 {
+	position: absolute;
+	aspect-ratio: 6000 / 4000;
+	width: 600px;
+	height: auto;
+	transform: translate(-31%, -8%);
+	z-index: -10;
+}
+.product-parts2 {
+	position: absolute;
+	aspect-ratio: 6000 / 4000;
+	width: 600px;
+	height: auto;
+	transform: translate(-30%, -6%)
+}
+.product-parts3 {
+	position: absolute;
+	aspect-ratio: 6000 / 4000;
+	width: 700px;
+	height: auto;
+	transform: translate(-33%, -2%)
+}
+.product-parts4 {
+	position: absolute;
+	aspect-ratio: 6000 / 4000;
+	width: 700px;
+	height: auto;
+	transform: translate(-34%, -10%)
+}
+.product-card-title {
+	position: absolute;
+	transform: translate(0%, 1780%);
+	font-family:
+    "Yu Gothic", "游ゴシック",
+    sans-serif;
+}
+}
+@media (max-width: 1300px) {
+
+.product-infocard {
+	margin-right: 10px;
+	width: 200px;
+	height: 300px;
+}
+.product-infocard h2 {
+		font-size: 18px;
+	}
+.product-infocard p {
+		font-size: 13px;
+	}
+.product-card {
+	position: relative;
+	display: flex;
+    flex-direction: column;
+	width: 200px;
+	height: 300px;
+}
+
+.product-parts1 {
+	position: absolute;
+	aspect-ratio: 6000 / 4000;
+	width: 500px;
+	height: auto;
+	transform: translate(-33%, -4%);
+	z-index: -10;
+}
+.product-parts2 {
+	position: absolute;
+	aspect-ratio: 6000 / 4000;
+	width: 500px;
+	height: auto;
+	transform: translate(-32%, -1%)
+}
+.product-parts3 {
+	position: absolute;
+	aspect-ratio: 6000 / 4000;
+	width: 600px;
+	height: auto;
+	transform: translate(-34%, -0%)
+}
+.product-parts4 {
+	position: absolute;
+	aspect-ratio: 6000 / 4000;
+	width: 600px;
+	height: auto;
+	transform: translate(-37%, -8%)
+}
+.product-card-title {
+	position: absolute;
+	transform: translate(0%, 1780%);
+	font-family:
+    "Yu Gothic", "游ゴシック",
+    sans-serif;
+}
+}
+@media (max-width: 1000px) {
+
+.product-infocard {
+	display: none;
+	}
+.product-card {
+	position: relative;
+	display: flex;
+    flex-direction: column;
+	width: 200px;
+	height: 300px;
+}
+.product-card p{
+	font-size: 14px;
+	transform: translate(0%, 0%);
+	color: #606060;
+}
+
+.product-parts1 {
+	position: absolute;
+	aspect-ratio: 6000 / 4000;
+	width: 500px;
+	height: auto;
+	transform: translate(-33%, -4%);
+	z-index: -10;
+}
+.product-parts2 {
+	position: absolute;
+	aspect-ratio: 6000 / 4000;
+	width: 500px;
+	height: auto;
+	transform: translate(-32%, -1%)
+}
+.product-parts3 {
+	position: absolute;
+	aspect-ratio: 6000 / 4000;
+	width: 600px;
+	height: auto;
+	transform: translate(-34%, -0%)
+}
+.product-parts4 {
+	position: absolute;
+	aspect-ratio: 6000 / 4000;
+	width: 600px;
+	height: auto;
+	transform: translate(-37%, -8%)
+}
+.product-card-title {
+	position: absolute;
+	transform: translate(0%, 1780%);
+	font-family:
+    "Yu Gothic", "游ゴシック",
+    sans-serif;
+}
+}
+/* レスポンシブ */
+@media (max-width: 900px) {
+	.view-btn {
+	width: 100px;
+    height: 40px;
+	}
+	.product-cardgroup {
+		margin-left: 10px;
+	}
+ .product-card {
+	position: relative;
+	display: flex;
+    flex-direction: column;
+	width: 120px;
+	height: 200px;
+}
+.product-card p{
+	font-size: 14px;
+	transform: translate(0%, 0%);
+	color: #606060;
+}
+
+.product-parts1 {
+	position: absolute;
+	aspect-ratio: 6000 / 4000;
+	width: 300px;
+	height: auto;
+	transform: translate(-33%, 8%);
+	z-index: -10;
+}
+.product-parts2 {
+	position: absolute;
+	aspect-ratio: 6000 / 4000;
+	width: 300px;
+	height: auto;
+	transform: translate(-32%, 10%)
+}
+.product-parts3 {
+	position: absolute;
+	aspect-ratio: 6000 / 4000;
+	width: 350px;
+	height: auto;
+	transform: translate(-35%, 10%)
+}
+.product-parts4 {
+	position: absolute;
+	aspect-ratio: 6000 / 4000;
+	width: 350px;
+	height: auto;
+	transform: translate(-37%, 4%)
+}
+#BodyOil {
+	left: 15px;	
+	}
+.product-card-title {
+	left: 10px;
+	position: absolute;
+	transform: translate(0, 1780%);
+	font-family:
+    "Yu Gothic", "游ゴシック",
+    sans-serif;
+}
+.contact-1 {
+		margin-left: 20px;
+	}
+}
+@media (max-width: 768px) {
+  .hero {
+    height: 50vh;
+  }
+}
